@@ -1,0 +1,16 @@
+build/
+*.o
+*.so
+*.a
+*.exe
+*.wav
+*.mp4
+*.mkv
+*.dfw
+*.bin
+*.log
+scratchOut/
+sampleClips/
+.cache/
+docs/
+models/

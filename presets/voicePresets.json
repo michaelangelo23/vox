@@ -1,0 +1,81 @@
+{
+  "defaultPreset": "studioBroadcast",
+  "presets": {
+    "studioBroadcast": {
+      "channelPolicy": "primaryCh1",
+      "preTrimDb": -2.0,
+      "preHighPassHz": 70,
+      "deepFilter": {
+        "compensateDelay": true,
+        "postFilter": true,
+        "postFilterBeta": 0.016,
+        "attenLimDb": 52
+      },
+      "eq": {
+        "highPassHz": 85,
+        "lowPassHz": 12500,
+        "bands": [
+          { "freqHz": 175, "q": 1.0, "gainDb": 1.4 },
+          { "freqHz": 360, "q": 1.4, "gainDb": -2.2 },
+          { "freqHz": 2700, "q": 1.1, "gainDb": 1.4 }
+        ]
+      },
+      "deesser": { "intensity": 0.35, "maxReduction": 0.45, "freqNorm": 0.55 },
+      "compressor": { "thresholdDb": -21, "ratio": 2.2, "attackMs": 10, "releaseMs": 160, "kneeDb": 8, "makeupDb": 1.0 },
+      "dynaudnorm": { "frameMs": 180, "gaussSize": 9, "peak": 0.88, "maxGain": 2.4, "targetRms": 0.22, "threshold": 0.022, "overlap": 0.6 },
+      "targetLufs": -16.0,
+      "truePeakLimitLinear": 0.841
+    },
+    "cleanNatural": {
+      "channelPolicy": "primaryCh1",
+      "preTrimDb": -2.0,
+      "preHighPassHz": 70,
+      "deepFilter": {
+        "compensateDelay": true,
+        "postFilter": true,
+        "postFilterBeta": 0.017,
+        "attenLimDb": 100
+      },
+      "eq": {
+        "highPassHz": 90,
+        "lowPassHz": 10500,
+        "highShelf": { "freqHz": 5200, "gainDb": -2.0 },
+        "bands": [
+          { "freqHz": 190, "q": 1.0, "gainDb": 1.2 },
+          { "freqHz": 2400, "q": 1.2, "gainDb": 0.8 }
+        ]
+      },
+      "compressor": { "thresholdDb": -20, "ratio": 2.0, "attackMs": 12, "releaseMs": 180, "kneeDb": 8, "makeupDb": 1.0 },
+      "dynaudnorm": { "frameMs": 220, "gaussSize": 9, "peak": 0.88, "maxGain": 2.3, "targetRms": 0.22, "threshold": 0.024, "overlap": 0.6 },
+      "targetLufs": -16.0,
+      "truePeakLimitLinear": 0.841
+    },
+    "softAmbient": {
+      "channelPolicy": "primaryCh1",
+      "preTrimDb": -2.0,
+      "preHighPassHz": 70,
+      "deepFilter": {
+        "compensateDelay": true,
+        "postFilter": true,
+        "postFilterBeta": 0.010,
+        "attenLimDb": 100
+      },
+      "ambientBed": {
+        "highPassHz": 110,
+        "lowPassHz": 1900,
+        "gainDb": -20.0
+      },
+      "eq": {
+        "highPassHz": 75,
+        "lowPassHz": 12000,
+        "bands": [
+          { "freqHz": 180, "q": 1.0, "gainDb": 1.3 },
+          { "freqHz": 2800, "q": 1.1, "gainDb": 1.2 }
+        ]
+      },
+      "dynaudnorm": { "frameMs": 350, "gaussSize": 15, "peak": 0.90, "maxGain": 2.6, "targetRms": 0.22, "threshold": 0.015, "overlap": 0.5 },
+      "targetLufs": -16.0,
+      "truePeakLimitLinear": 0.841
+    }
+  }
+}
